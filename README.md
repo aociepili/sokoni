@@ -3,8 +3,7 @@
 Interface web en PHP simple, 
 
 
-Avec XAMPP (PHP 8), placez le dossier dans `htdocs` et ouvrez http://localhost/sokoni/. Rien à installer.
-La connexion demande que `duka-api` et MySQL soient démarrés.
+
 
 ```
 index.php        tableau de bord
