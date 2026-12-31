@@ -1,7 +1,7 @@
-# Duka
+# Sokini
 
-Interface web en PHP simple, sur la même organisation que `csc-admin` : une page = un fichier.
-Habillage : template Star Admin 2 de [BootstrapDash](https://www.bootstrapdash.com/) (Bootstrap 5).
+Interface web en PHP simple, 
+
 
 Avec XAMPP (PHP 8), placez le dossier dans `htdocs` et ouvrez http://localhost/duka/. Rien à installer.
 La connexion demande que `duka-api` et MySQL soient démarrés.
