@@ -1,0 +1,81 @@
+/* Couleurs, titres, cartes, tableaux, boutons et formulaires, communs à toutes les pages.
+   Chargé après le thème ; layout.css (menu) et responsive.css (petits écrans) viennent ensuite. */
+:root {
+  --brand: #1f3bb3; --brand-soft: #eef1fb;
+  --ink: #1c2333; --soft: #5b6478; --line: #e8ebf2; --field: #cbd2e1;
+  --good: #0b7a5c; --bad: #b42318;
+  --menu: #16224f; --menu-text: #c3cbe6; --bar: 72px;
+}
+
+@media screen {
+  /* Textes */
+  .main-panel { color: var(--ink); }
+  .main-panel h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+  .main-panel h3.h5, .main-panel h3.h6 { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+  .main-panel .text-muted { color: var(--soft) !important; }
+  .main-panel .text-danger { color: var(--bad) !important; }
+  .main-panel .text-success { color: var(--good) !important; }
+  .main-panel .border-top, .main-panel .border-bottom { border-color: var(--line) !important; }
+  .main-panel a:not(.btn):not(.dash a) { color: var(--brand); }
+  /* Lien de retour au-dessus du titre */
+  .content-wrapper > p.mb-1 > a, .content-wrapper > div:not(.card) > p.mb-1 > a, .content-wrapper > div:not(.card) > div > p.mb-1 > a { font-size: .8125rem; font-weight: 500; text-decoration: none; }
+  .content-wrapper p.mb-1 > a:hover { text-decoration: underline; }
+
+  /* Cartes et messages */
+  .main-panel .card { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; font-size: .875rem; }
+  .main-panel .card .card-body { padding: 1.25rem 1.5rem; }
+  .main-panel .alert { border-radius: 10px; font-size: .875rem; }
+  .main-panel summary { cursor: pointer; }
+  .main-panel .list-group { border-radius: 8px; }
+
+  /* Tableaux */
+  .main-panel .table { font-variant-numeric: tabular-nums; }
+  .main-panel .table thead th { font-size: .8125rem; font-weight: 500; color: var(--soft); border-bottom: 1px solid var(--line); }
+  .main-panel .table td { border-color: var(--line); color: var(--ink); }
+  .main-panel .table th, .main-panel .table td { padding-top: .75rem; padding-bottom: .75rem; line-height: 1.35; }
+  .main-panel .table th:first-child, .main-panel .table td:first-child { padding-left: 0; }
+  .main-panel .table th:last-child, .main-panel .table td:last-child { padding-right: 0; }
+  .main-panel .table a:not(.btn) { text-decoration: none; }
+  .main-panel .table a:not(.btn):hover { text-decoration: underline; }
+
+  /* États */
+  .main-panel .badge { padding: .375rem .625rem; border-radius: 6px; font-size: .75rem; font-weight: 600; }
+  .main-panel .badge-opacity-success { background: #e0f3ec; color: #0b6b51; }
+  .main-panel .badge-opacity-warning { background: #fdf0d5; color: #8a5300; }
+  .main-panel .badge-opacity-danger, .main-panel .badge-danger { background: #fde8e6; color: var(--bad); }
+  .main-panel .badge-opacity-primary { background: var(--brand-soft); color: var(--brand); }
+
+  /* Boutons */
+  .main-panel .btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 42px; padding: .5rem 1.125rem; border-radius: 8px; font-size: .875rem; font-weight: 600; line-height: 1.2; }
+  .main-panel .btn-sm { min-height: 36px; padding: .375rem .75rem; font-size: .8125rem; }
+  .main-panel .btn .mdi { font-size: 1.125rem; line-height: 1; }
+  .main-panel .btn-light { background: #fff; border-color: #d9deea; color: var(--ink); }
+  .main-panel .btn-light:hover, .main-panel .btn-light:focus { background: var(--brand-soft); border-color: #bcc6ec; color: var(--ink); }
+  .main-panel .btn-light.text-danger:hover { background: #fdf1f0; border-color: #f0c0bb; }
+  .main-panel .btn-link { color: var(--brand); font-weight: 500; }
+  .main-panel form > .btn-primary + .btn-light { margin-left: .375rem; }
+  .main-panel .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; box-shadow: none; }
+
+  /* Formulaires */
+  .main-panel label { color: var(--ink); font-size: .875rem; font-weight: 500; }
+  .main-panel label.small, .main-panel .small > label { font-size: .8125rem; color: var(--soft); }
+  .main-panel .form-group { margin-bottom: 1.25rem; }
+  .main-panel .form-group > label { margin-bottom: .375rem; }
+  .main-panel .form-control { min-height: 42px; padding: .5rem .75rem; border: 1px solid var(--field); border-radius: 8px; outline: 0; font-size: .875rem; line-height: 1.4; color: var(--ink); }
+  .main-panel .form-control-sm { min-height: 36px; padding: .375rem .625rem; }
+  .main-panel .form-control::placeholder { color: #7a849c; opacity: 1; }
+  .main-panel .form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31, 59, 179, .15); }
+  .main-panel .form-control[type="file"] { background: #fff; }
+  .main-panel input[type="checkbox"], .main-panel input[type="radio"] { accent-color: var(--brand); }
+  .main-panel .form-group > small, .main-panel .form-text { display: block; margin-top: .25rem; font-size: .8125rem; line-height: 1.45; }
+
+  /* Connexion */
+  .content-wrapper.auth { background: var(--menu); }
+  .auth .auth-form-light { max-width: 420px; margin: 0 auto; border-radius: 12px; color: var(--ink); }
+  .auth .auth-form-light .brand-logo { margin-bottom: 1.5rem; }
+  .auth .auth-form-light h4 { font-size: 1.125rem; font-weight: 700; }
+  .auth .auth-form-light label { font-size: .875rem; font-weight: 500; }
+  .auth form .form-group .form-control { height: 46px; padding: .5rem .75rem; border: 1px solid var(--field); border-radius: 8px; font-size: 1rem; }
+  .auth form .form-group .form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31, 59, 179, .15); }
+  .auth .auth-form-btn { width: 100%; height: 48px; border-radius: 8px; font-size: .9375rem; font-weight: 600; }
+}

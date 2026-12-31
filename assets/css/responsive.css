@@ -1,0 +1,64 @@
+/* Adaptation aux petits écrans, chargée après le thème sur toutes les pages.
+   « screen » partout : l'impression des reçus (receipt.css) ne doit pas changer. */
+
+/* Un contenu large défile dans sa carte au lieu d'élargir la page */
+.main-panel, .stretch-card > .card { min-width: 0; }
+
+/* ---- Ordinateur portable et tablette ---- */
+@media screen and (max-width: 1399.98px) {
+  .main-panel .table th, .main-panel .table td { padding: .75rem .5rem; }
+  .main-panel .table th, .main-panel .table td:not(.text-nowrap) { white-space: normal; }
+  .main-panel .table .badge { white-space: nowrap; }
+}
+
+/* ---- Menu replié : tablette et téléphone ---- */
+@media screen and (max-width: 991.98px) {
+  /* Barre du haut : 64px au lieu de 97px */
+  .navbar .navbar-brand-wrapper, .navbar .navbar-menu-wrapper { height: 64px; padding-top: 0; padding-bottom: 0; align-items: center !important; }
+  .navbar .navbar-brand-wrapper { width: auto; padding-left: 1.5rem; }
+  .navbar .navbar-brand-wrapper .navbar-brand.brand-logo { display: inline-block; margin: 0; }
+  .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini { display: none; }
+  .navbar .navbar-menu-wrapper { width: auto; flex: 1 1 auto; }
+  .navbar .navbar-menu-wrapper .navbar-toggler.navbar-toggler-right { width: 44px; height: 44px; padding: 0; }
+  .navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .navbar-dropdown { top: 64px; }
+  .page-body-wrapper:not(.full-page-wrapper) { padding-top: 64px; min-height: calc(100vh - 64px); }
+  .main-panel { min-height: calc(100vh - 64px); }
+  .content-wrapper:not(.auth) { padding: 1rem 1.5rem 1.5rem; }
+
+  /* Menu : au-dessus de la page, avec un voile. Fermé, il ne reçoit plus le focus du clavier */
+  .sidebar-offcanvas { top: 64px; width: min(280px, 85vw); right: max(-280px, -85vw); max-height: none; z-index: 1031; visibility: hidden; overscroll-behavior: contain; transition: right .25s ease-out, visibility .25s; }
+  .sidebar-offcanvas.active { visibility: visible; }
+  .sidebar-offcanvas .nav .nav-item .nav-link { min-height: 44px; }
+  .sidebar-backdrop { position: fixed; inset: 64px 0 0; z-index: 1030; background: rgba(0, 0, 0, .45); }
+  body.sidebar-open { overflow: hidden; }
+
+  /* Assez grand pour le doigt ; sous 16px, l'iPhone zoome sur le champ */
+  .main-panel .btn, .main-panel .form-control { min-height: 42px; }
+  .main-panel .btn { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; }
+  .main-panel .btn.d-none { display: none; }
+  .main-panel .form-control, .auth .form-control { font-size: 16px; }
+  .main-panel .form-control { padding-left: .75rem; padding-right: .75rem; }
+  .main-panel summary { padding-top: .5rem; padding-bottom: .5rem; }
+  .home-tab .btn { margin-right: 0; }
+}
+
+/* ---- Téléphone ---- */
+@media screen and (max-width: 767.98px) {
+  .navbar .navbar-brand-wrapper { padding-left: 1rem; }
+  .content-wrapper:not(.auth) { padding: 1rem; }
+  .main-panel .card .card-body { padding: 1.25rem 1rem; }
+  .footer { padding: 1.25rem 1rem; }
+
+  /* Tableaux en fiches : une ligne = un bloc, un libellé devant chaque valeur.
+     responsive.js ajoute .table-cards et les libellés ; sans lui, le tableau défile */
+  .table-cards, .table-cards > tbody, .table-cards > tbody > tr, .table-cards > tbody > tr > td { display: block; width: 100% !important; }
+  .table-cards > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-cards > tbody > tr { padding: .75rem 0; border-bottom: 1px solid #dee2e6; }
+  .table-cards > tbody > tr:last-child { border-bottom: 0; }
+  .main-panel .table-cards > tbody > tr > td { display: flow-root; padding: .25rem 0; border: 0; font-size: .875rem; line-height: 1.4; text-align: right !important; overflow-wrap: anywhere; }
+  .main-panel .table-cards > tbody > tr > td:first-child { text-align: left !important; font-size: .9375rem; }
+  .table-cards > tbody > tr > td[data-label]::before { content: attr(data-label); float: left; margin-right: 1rem; font-weight: 400; color: #6c757d; }
+  .main-panel .table-cards > tbody > tr > td.is-empty { display: none; }
+  .table-cards td .form-control { display: inline-block; width: 55%; }
+  .table-cards > tbody > tr > td.text-nowrap { white-space: normal !important; }
+}

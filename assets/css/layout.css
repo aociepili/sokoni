@@ -1,0 +1,62 @@
+/* Barre du haut et menu latéral, chargés après le thème sur toutes les pages.
+   Les ajustements pour petits écrans sont dans responsive.css. */
+
+@media screen {
+  .sidebar .nav { margin-bottom: 0; padding: 1rem .75rem 1.5rem; }
+  .sidebar { background: var(--menu); }
+  .sidebar .nav .nav-item, .sidebar .nav .nav-item.active, .sidebar .nav:not(.sub-menu) > .nav-item:hover { background: transparent; }
+  .sidebar .nav .nav-item .nav-link, .sidebar .nav .nav-item.active > .nav-link { padding: .4375rem .75rem; margin: 1px 0; border-radius: 8px; color: var(--menu-text); font-size: .875rem; font-weight: 500; }
+  .sidebar .nav:not(.sub-menu) > .nav-item .nav-link .menu-title, .sidebar .nav:not(.sub-menu) > .nav-item.active > .nav-link .menu-title { color: inherit; font-size: inherit; font-weight: inherit; }
+  .sidebar .nav .nav-item .nav-link i.menu-icon, .sidebar .nav .nav-item.active > .nav-link i.menu-icon { width: 22px; margin: 0 .75rem 0 0; font-size: 20px; line-height: 1; text-align: center; color: inherit; }
+  /* Au survol : fond clair, texte et icône noirs. Sélecteur long pour passer devant le thème, qui met un fond blanc */
+  .sidebar .nav:not(.sub-menu) > .nav-item:not(.nav-category):hover > .nav-link, .sidebar .nav:not(.sub-menu) > .nav-item.active:hover > .nav-link { background: #fff; color: #000; }
+  .sidebar .nav .nav-item.active > .nav-link { background: rgba(255, 255, 255, .15); color: #fff; font-weight: 700; }
+  .sidebar .nav .nav-item .nav-link:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .sidebar .nav .nav-item.nav-category { margin: .875rem 0 .25rem; padding: 0 .75rem; border: 0; color: #929fcb; font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+  /* Nouvelle vente : l'action la plus fréquente, en bouton */
+  .sidebar .nav .nav-item.nav-main { margin-bottom: .75rem; }
+  .sidebar .nav .nav-item.nav-main > .nav-link, .sidebar .nav .nav-item.nav-main.active > .nav-link { padding: .625rem .75rem; background: #fff; color: #1f3bb3; font-weight: 700; }
+  .sidebar .nav:not(.sub-menu) > .nav-item.nav-main:hover > .nav-link { background: #dfe5fb; color: #000; }
+  .sidebar .nav .nav-item.nav-main > .nav-link:focus-visible { outline-color: #8ea2f5; outline-offset: 2px; }
+
+  /* Se déconnecter : toujours visible en bas du menu, même quand la liste défile */
+  .sidebar > .nav { min-height: 100%; padding-bottom: 0; overflow: visible; }
+  .sidebar .nav .nav-item.nav-logout, .sidebar .nav:not(.sub-menu) > .nav-item.nav-logout:hover { position: sticky; bottom: 0; z-index: 1; margin-top: auto; padding: .625rem 0; background: var(--menu); border-top: 1px solid rgba(255, 255, 255, .18); }
+  .sidebar .nav .nav-item.nav-logout > .nav-link { width: 100%; border: 0; background: transparent; text-align: left; }
+}
+
+/* ---- Ordinateur ---- */
+@media screen and (min-width: 992px) {
+  .navbar .navbar-brand-wrapper { width: 240px; height: var(--bar); padding: 0 1.25rem; background: var(--menu); }
+  .navbar .navbar-brand-wrapper .navbar-brand span { color: #fff !important; }
+  .navbar .navbar-brand-wrapper .navbar-brand { padding: 0; margin: 0; }
+  .navbar .navbar-brand-wrapper .navbar-toggler:not(.navbar-toggler-right) { padding: .5rem; color: var(--menu-text); }
+  .navbar .navbar-brand-wrapper .navbar-toggler:hover { color: #fff; }
+  .navbar .navbar-menu-wrapper { flex: 1 1 0; width: auto; height: var(--bar); padding: 0 2rem; align-items: center !important; background: #fff; border-bottom: 1px solid #e3e6ee; }
+  .navbar .navbar-menu-wrapper .navbar-nav .nav-item .welcome-text { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; color: #1c2333; }
+  .navbar .navbar-menu-wrapper .navbar-nav .nav-item .welcome-sub-text { margin: 0; font-size: .8125rem; font-weight: 400; line-height: 1.4; color: #5b6478; }
+
+  .page-body-wrapper:not(.full-page-wrapper) { padding-top: var(--bar); min-height: 100vh; }
+  .main-panel { flex: 1 1 0; width: auto !important; margin-left: 240px; min-height: calc(100vh - var(--bar)); }
+  .content-wrapper:not(.auth) { padding: 1.75rem 2rem 1.5rem; }
+  .footer { padding: 1rem 2rem; }
+
+  /* Sans animation : sinon le menu glisse à chaque page */
+  .sidebar, .main-panel, .navbar .navbar-brand-wrapper { transition: none; }
+
+  /* Le menu reste visible quand la page défile */
+  .sidebar { position: fixed; top: var(--bar); bottom: 0; left: 0; width: 240px; min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #46548a transparent; }
+
+  /* Menu réduit aux icônes ; le nom s'affiche en bulle (title) */
+  .sidebar-icon-only .navbar .navbar-brand-wrapper { width: 70px; padding: 0; justify-content: center !important; background: var(--menu); }
+  .sidebar-icon-only .navbar .navbar-brand-wrapper .me-3 { margin: 0 !important; }
+  .sidebar-icon-only .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini { display: none; }
+  .sidebar-icon-only .sidebar { width: 70px; background: var(--menu); }
+  .sidebar-icon-only .main-panel { margin-left: 70px; }
+  .sidebar-icon-only .sidebar .nav .nav-item .nav-link { display: flex; justify-content: center; padding-left: 0; padding-right: 0; }
+  .sidebar-icon-only .sidebar .nav .nav-item .nav-link i.menu-icon { margin: 0; color: inherit !important; }
+  .sidebar-icon-only .sidebar .nav .nav-item.active .nav-link:before { display: none; }
+  .sidebar-icon-only .sidebar .nav .nav-item.hover-open .nav-link .menu-title { display: none; }
+  .sidebar-icon-only .sidebar .nav .nav-item.nav-category { display: block; height: 1px; margin: .75rem .5rem; padding: 0; overflow: hidden; background: rgba(255, 255, 255, .18); }
+}

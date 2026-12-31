@@ -1,0 +1,19 @@
+/* Reçu d'une vente, largeur d'un ticket de 80 mm */
+.receipt { max-width: 72mm; margin: 0 auto; font-size: 13px; line-height: 1.45; color: #000; overflow-wrap: anywhere; }
+.receipt-block { border-top: 1px dashed #999; padding: 6px 0; }
+.receipt-block:empty { display: none; }
+.receipt-row { display: flex; justify-content: space-between; gap: 12px; }
+.receipt-row > :last-child { white-space: nowrap; }
+.receipt-total { font-size: 16px; font-weight: 700; }
+
+@media print {
+  @page { margin: 4mm; }
+  body * { visibility: hidden; }
+  .receipt, .receipt * { visibility: visible; }
+  /* Le reste de la page ne doit pas prendre de place sur le papier */
+  .navbar, .sidebar, .footer, .content-wrapper > :not(.card) { display: none !important; }
+  .container-scroller, .page-body-wrapper, .main-panel, .content-wrapper, .card, .card-body {
+    display: block !important; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  }
+  .receipt { margin: 0; }
+}

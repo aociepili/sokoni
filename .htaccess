@@ -1,0 +1,8 @@
+# Pas de listing des dossiers.
+Options -Indexes
+
+# Fichiers internes : configuration, includes PHP, git.
+RedirectMatch 403 (?i)/(\.git[^/]*|config|includes|README\.md)(/|$)
+
+# Morceaux de page : inclus par les autres, jamais ouverts directement.
+RedirectMatch 403 (?i)/_[^/]+\.php$

@@ -1,0 +1,80 @@
+/* Tableau de bord (index.php) */
+.dash h3 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.dash .dash-note { margin: 0; font-size: .8125rem; color: var(--soft); }
+.dash .table a, .dash .dash-note a, .dash .dash-row a { color: var(--brand); }
+
+/* Période */
+.dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.dash-head h2 { margin: 0; font-size: 1.375rem; font-weight: 700; }
+.dash-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.dash-periods { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: #fff; border: 1px solid #d9deea; border-radius: 10px; }
+.dash-periods a { display: flex; align-items: center; min-height: 34px; padding: 0 .75rem; border-radius: 7px; font-size: .8125rem; font-weight: 500; color: var(--soft); text-decoration: none; white-space: nowrap; }
+.dash-periods a:hover { background: #eef1fb; color: var(--ink); }
+.dash-periods a[aria-current] { background: #1f3bb3; color: #fff; font-weight: 600; }
+.dash-dates { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: var(--soft); }
+.dash-dates label { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: inherit; }
+.dash-dates .form-control { width: 140px; min-height: 40px; padding: 0 .5rem; border-radius: 8px; }
+.dash .dash-dates .btn { min-height: 40px; margin: 0; border-radius: 8px; }
+
+/* Chiffres : les ventes, puis le calcul du résultat */
+.dash-totals { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+.dash-sales { display: flex; flex-direction: column; padding: 1.25rem 1.5rem; border-radius: 12px; background: #1f3bb3; color: #fff; }
+.dash-sales p { margin: 0; font-size: .875rem; color: #dbe1fa; }
+.dash-sales .dash-amount { margin: .25rem 0; font-size: 2rem; color: #fff; }
+.dash-sales .dash-tax { margin-top: auto; padding-top: .75rem; font-size: .8125rem; }
+.dash-amount { font-size: 1.375rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.dash-amount small { font-size: .8125rem; font-weight: 500; opacity: .75; }
+.dash-sum { display: flex; align-items: center; padding: 1.25rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.dash-sum dl { display: flex; flex: 1; align-items: stretch; justify-content: space-between; gap: 1rem; margin: 0; padding: 0; }
+.dash-sum dl > div { position: relative; flex: 1 1 auto; }
+.dash-sum dt { margin-bottom: .25rem; font-size: .875rem; font-weight: 500; color: var(--soft); }
+.dash-sum dd { margin: 0; }
+.dash-sum .dash-note { display: block; margin-top: .25rem; }
+.dash-sum [data-sign] { padding-left: 2rem; }
+.dash-sum [data-sign]::before { content: attr(data-sign); position: absolute; left: 0; top: 1.5rem; font-size: 1.25rem; line-height: 1.5; color: var(--soft); }
+.dash-sum .dash-result dt { color: var(--ink); font-weight: 700; }
+
+/* Situation actuelle */
+.dash-now { margin: .75rem 0 0; padding: 0; list-style: none; }
+.dash-now li + li { border-top: 1px solid var(--line); }
+.dash-now li > * { display: flex; align-items: center; gap: .75rem; min-height: 46px; padding: .375rem 0; color: var(--ink); text-decoration: none; }
+.dash-now .mdi { flex: none; width: 20px; font-size: 18px; text-align: center; color: #7a849c; }
+.dash-now a:hover .dash-label { text-decoration: underline; }
+.dash-now .dash-label { flex: 1 1 auto; font-size: .875rem; }
+.dash-now .dash-value { text-align: right; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dash-now .dash-value > span { display: inline-block; white-space: nowrap; }
+.dash-now .dash-value small { display: block; font-weight: 500; color: var(--soft); }
+.dash-now .is-alert .mdi, .dash-now .is-alert .dash-value small { color: #b42318; }
+
+/* Graphique, barres et tableaux */
+.dash-legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .8125rem; color: var(--soft); }
+.dash-legend i { display: inline-block; width: 14px; height: 3px; margin-right: .5rem; border-radius: 2px; vertical-align: middle; }
+.dash-chart { position: relative; height: 290px; margin-top: 1rem; }
+.dash-bar { height: 6px; margin-top: .375rem; border-radius: 3px; background: #e6eafa; }
+.dash-bar > div { height: 100%; border-radius: 3px; background: #2f4fd8; }
+.dash-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; }
+.dash .dash-empty { margin: 0; padding: 2.5rem 0; text-align: center; font-size: .875rem; color: var(--soft); }
+
+@media (max-width: 1199.98px) {
+  .dash-totals { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 767.98px) {
+  .dash-sales, .dash-sum { padding: 1rem; }
+  .dash-head { margin-bottom: 1rem; }
+  .dash-filters, .dash-periods, .dash-dates { width: 100%; }
+  .dash-periods a { flex: 1 1 auto; justify-content: center; min-height: 42px; padding: 0 .5rem; }
+  .dash-dates { flex-wrap: wrap; }
+  .dash-dates label { flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: .125rem; min-width: 0; }
+  .dash-dates .form-control { width: 100%; }
+  .dash-dates .btn { width: 100%; }
+  /* Le calcul se lit alors de haut en bas, comme sur un ticket */
+  .dash-sum dl { flex-direction: column; gap: 0; min-width: 0; }
+  .dash-sum dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .5rem 0 .5rem 1.25rem; }
+  .dash-sum [data-sign] { padding-left: 1.25rem; }
+  .dash-sum [data-sign]::before { top: .5rem; font-size: 1rem; }
+  .dash-sum dt { margin: 0; }
+  .dash-sum dd { text-align: right; }
+  .dash-sum .dash-note { margin: 0; }
+  .dash-sum .dash-amount { font-size: 1.0625rem; }
+  .dash-sum .dash-result { margin-top: .25rem; border-top: 1px solid #aab2c5; }
+}
